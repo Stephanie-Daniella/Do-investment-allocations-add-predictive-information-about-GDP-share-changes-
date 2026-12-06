@@ -1,0 +1,6 @@
+Stage,Values_Imputed,Remaining_Missing
+Before imputation,0,538
+Initial interpolation,392,146
+Additional interpolation,105,41
+Linear extrapolation,20,21
+Zero-value assumption,21,0

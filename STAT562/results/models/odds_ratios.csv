@@ -1,0 +1,6 @@
+Feature,Increase_vs_Stable,Decrease_vs_Stable,Increase_vs_Decrease,Selected
+"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.895048557226608,0.895048557226608,1.0,True
+"Own_Investment_Share_Arts, entertainment and recreation [71]",0.8563073107511273,0.8563073107511273,1.0,True
+Own_Investment_Share_Public administration [91],0.838876166048271,0.838876166048271,1.0,True
+External_Investment_Share_Educational services [61],1.0,0.9770186684592688,1.0235218960319072,True
+GDP_Share_Lag1,1.7076515025245933,1.7076515025245933,1.0,True

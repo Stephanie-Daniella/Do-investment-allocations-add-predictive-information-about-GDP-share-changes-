@@ -1,0 +1,41 @@
+Province,Feature,Lower_Bound,Upper_Bound,Historical_Mean
+Alberta,Own_Investment_Share_Accommodation and food services [72],0.0063475556654207,0.0153188299294229,0.0102654572371155
+Alberta,"Own_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0036358543257233,0.008301619015094,0.0059747943630647
+Alberta,"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0139631669663197,0.0327252766681811,0.0218618726685811
+Alberta,"Own_Investment_Share_Arts, entertainment and recreation [71]",0.0029734090523332,0.0095417996254958,0.0053018414593329
+Alberta,Own_Investment_Share_Construction [23],0.0203511045002578,0.0334316180628483,0.0229238068706435
+Alberta,Own_Investment_Share_Educational services [61],0.0117003850707871,0.0364442822360428,0.0256850025971819
+Alberta,Own_Investment_Share_Finance and insurance [52],0.0046584399525575,0.0325154566684483,0.0127848923364535
+Alberta,Own_Investment_Share_Health care and social assistance [62],0.0087694708976818,0.0306015669811456,0.0176220466828223
+Alberta,Own_Investment_Share_Information and cultural industries [51],0.0115326962521549,0.0317096788120383,0.0195038434287992
+Alberta,Own_Investment_Share_Management of companies and enterprises [55],0.0004680546049879,0.002713743259329,0.0013863242579291
+Alberta,Own_Investment_Share_Manufacturing [31-33],0.0194184144172567,0.0656488421194303,0.0353433320707736
+Alberta,"Own_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.343652410605802,0.6309788845097944,0.5192124069928667
+Alberta,Own_Investment_Share_Other services (except public administration) [81],0.0022051338705223,0.0063676387430325,0.0045521478248297
+Alberta,"Own_Investment_Share_Professional, scientific and technical services [54]",0.0036234057614551,0.0082666376104257,0.0062411339526493
+Alberta,Own_Investment_Share_Public administration [91],0.0408240473945861,0.1047782534938201,0.0678202564926836
+Alberta,Own_Investment_Share_Real estate and rental and leasing [53],0.0167688862662886,0.0499212375797721,0.0325871764472868
+Alberta,Own_Investment_Share_Retail trade [44-45],0.0113650074335226,0.0195590548531724,0.0155230528219593
+Alberta,Own_Investment_Share_Transportation and warehousing [48-49],0.0537317771876357,0.167610651853466,0.1033919111716093
+Alberta,Own_Investment_Share_Utilities [22],0.0340604089192766,0.0821894151677689,0.0602321643358027
+Alberta,Own_Investment_Share_Wholesale trade [41],0.0086308664595296,0.0178930041102169,0.0117867960229192
+Ontario,Own_Investment_Share_Accommodation and food services [72],0.0143471010353679,0.0222058978163591,0.0184750918021848
+Ontario,"Own_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0076915194753628,0.0140855204850782,0.0100587500123527
+Ontario,"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0150824289456579,0.0278520523035841,0.0219050853214812
+Ontario,"Own_Investment_Share_Arts, entertainment and recreation [71]",0.0059219787648626,0.0158470253891178,0.0108931685453909
+Ontario,Own_Investment_Share_Construction [23],0.0213913166696036,0.0274159619764046,0.0246769516869084
+Ontario,Own_Investment_Share_Educational services [61],0.0323380144833336,0.0594733969472832,0.0457111913042325
+Ontario,Own_Investment_Share_Finance and insurance [52],0.0178351038175679,0.1269573181540643,0.0576287150968582
+Ontario,Own_Investment_Share_Health care and social assistance [62],0.0349213208286489,0.0624687792194484,0.050204683178965
+Ontario,Own_Investment_Share_Information and cultural industries [51],0.0386336342307233,0.0796841293819976,0.0623563856363542
+Ontario,Own_Investment_Share_Management of companies and enterprises [55],0.000419479205359,0.0069277667165452,0.0025362340716022
+Ontario,Own_Investment_Share_Manufacturing [31-33],0.0814741098294884,0.124452607459639,0.0963882909254655
+Ontario,"Own_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0191531763607329,0.0557442239630969,0.0313990556207286
+Ontario,Own_Investment_Share_Other services (except public administration) [81],0.0051321370713428,0.0099768054162487,0.0071140045920789
+Ontario,"Own_Investment_Share_Professional, scientific and technical services [54]",0.0139606126281074,0.0180196840521564,0.0153371484621339
+Ontario,Own_Investment_Share_Public administration [91],0.1320023374798734,0.2320744687664109,0.1659843860271164
+Ontario,Own_Investment_Share_Real estate and rental and leasing [53],0.0631582296098938,0.1059005592364698,0.0838893075704231
+Ontario,Own_Investment_Share_Retail trade [44-45],0.0282734771054658,0.0472398941653043,0.0368977944197665
+Ontario,Own_Investment_Share_Transportation and warehousing [48-49],0.0628721776867371,0.1422816776589238,0.1087043377630348
+Ontario,Own_Investment_Share_Utilities [22],0.0980956924929232,0.1591274199390122,0.1306516616540478
+Ontario,Own_Investment_Share_Wholesale trade [41],0.0132500894738935,0.0284618053726267,0.0191898034061339

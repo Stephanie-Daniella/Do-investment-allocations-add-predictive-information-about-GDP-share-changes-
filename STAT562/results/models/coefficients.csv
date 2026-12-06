@@ -1,0 +1,169 @@
+Task,Response,Feature,Standardized_Coefficient,Original_Unit_Coefficient,Selected
+trend,Decrease,Own_Investment_Share_Accommodation and food services [72],0.0,0.0,False
+trend,Decrease,"Own_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+trend,Decrease,"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0,0.0,False
+trend,Decrease,"Own_Investment_Share_Arts, entertainment and recreation [71]",0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Construction [23],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Educational services [61],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Finance and insurance [52],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Health care and social assistance [62],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Management of companies and enterprises [55],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+trend,Decrease,"Own_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Other services (except public administration) [81],0.0,0.0,False
+trend,Decrease,"Own_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Public administration [91],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Retail trade [44-45],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Utilities [22],0.0,0.0,False
+trend,Decrease,Own_Investment_Share_Wholesale trade [41],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Accommodation and food services [72],0.0,0.0,False
+trend,Decrease,"External_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+trend,Decrease,"External_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0,0.0,False
+trend,Decrease,"External_Investment_Share_Arts, entertainment and recreation [71]",0.0,0.0,False
+trend,Decrease,External_Investment_Share_Construction [23],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Educational services [61],-0.02324951917997552,-4.21765455248527,True
+trend,Decrease,External_Investment_Share_Finance and insurance [52],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Health care and social assistance [62],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Management of companies and enterprises [55],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+trend,Decrease,"External_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0,0.0,False
+trend,Decrease,External_Investment_Share_Other services (except public administration) [81],0.0,0.0,False
+trend,Decrease,"External_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+trend,Decrease,External_Investment_Share_Public administration [91],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Retail trade [44-45],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Utilities [22],0.0,0.0,False
+trend,Decrease,External_Investment_Share_Wholesale trade [41],0.0,0.0,False
+trend,Decrease,GDP_Share_Lag1,0.0,0.0,False
+trend,Decrease,GDP_Share_Change_Lag1,0.0,0.0,False
+trend,Increase,Own_Investment_Share_Accommodation and food services [72],0.0,0.0,False
+trend,Increase,"Own_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+trend,Increase,"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0,0.0,False
+trend,Increase,"Own_Investment_Share_Arts, entertainment and recreation [71]",0.0,0.0,False
+trend,Increase,Own_Investment_Share_Construction [23],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Educational services [61],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Finance and insurance [52],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Health care and social assistance [62],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Management of companies and enterprises [55],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+trend,Increase,"Own_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0,0.0,False
+trend,Increase,Own_Investment_Share_Other services (except public administration) [81],0.0,0.0,False
+trend,Increase,"Own_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+trend,Increase,Own_Investment_Share_Public administration [91],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Retail trade [44-45],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Utilities [22],0.0,0.0,False
+trend,Increase,Own_Investment_Share_Wholesale trade [41],0.0,0.0,False
+trend,Increase,External_Investment_Share_Accommodation and food services [72],0.0,0.0,False
+trend,Increase,"External_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+trend,Increase,"External_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0,0.0,False
+trend,Increase,"External_Investment_Share_Arts, entertainment and recreation [71]",0.0,0.0,False
+trend,Increase,External_Investment_Share_Construction [23],0.0,0.0,False
+trend,Increase,External_Investment_Share_Educational services [61],0.0,0.0,False
+trend,Increase,External_Investment_Share_Finance and insurance [52],0.0,0.0,False
+trend,Increase,External_Investment_Share_Health care and social assistance [62],0.0,0.0,False
+trend,Increase,External_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+trend,Increase,External_Investment_Share_Management of companies and enterprises [55],0.0,0.0,False
+trend,Increase,External_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+trend,Increase,"External_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0,0.0,False
+trend,Increase,External_Investment_Share_Other services (except public administration) [81],0.0,0.0,False
+trend,Increase,"External_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+trend,Increase,External_Investment_Share_Public administration [91],0.0,0.0,False
+trend,Increase,External_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+trend,Increase,External_Investment_Share_Retail trade [44-45],0.0,0.0,False
+trend,Increase,External_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+trend,Increase,External_Investment_Share_Utilities [22],0.0,0.0,False
+trend,Increase,External_Investment_Share_Wholesale trade [41],0.0,0.0,False
+trend,Increase,GDP_Share_Lag1,0.0,0.0,False
+trend,Increase,GDP_Share_Change_Lag1,0.0,0.0,False
+trend,Stable,Own_Investment_Share_Accommodation and food services [72],0.0,0.0,False
+trend,Stable,"Own_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+trend,Stable,"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.11087730829449213,3.2294144301311993,True
+trend,Stable,"Own_Investment_Share_Arts, entertainment and recreation [71]",0.15512595938147575,15.54021006131267,True
+trend,Stable,Own_Investment_Share_Construction [23],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Educational services [61],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Finance and insurance [52],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Health care and social assistance [62],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Management of companies and enterprises [55],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+trend,Stable,"Own_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0,0.0,False
+trend,Stable,Own_Investment_Share_Other services (except public administration) [81],0.0,0.0,False
+trend,Stable,"Own_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+trend,Stable,Own_Investment_Share_Public administration [91],0.17569218049036991,2.5301356886402933,True
+trend,Stable,Own_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Retail trade [44-45],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Utilities [22],0.0,0.0,False
+trend,Stable,Own_Investment_Share_Wholesale trade [41],0.0,0.0,False
+trend,Stable,External_Investment_Share_Accommodation and food services [72],0.0,0.0,False
+trend,Stable,"External_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+trend,Stable,"External_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0,0.0,False
+trend,Stable,"External_Investment_Share_Arts, entertainment and recreation [71]",0.0,0.0,False
+trend,Stable,External_Investment_Share_Construction [23],0.0,0.0,False
+trend,Stable,External_Investment_Share_Educational services [61],0.0,0.0,False
+trend,Stable,External_Investment_Share_Finance and insurance [52],0.0,0.0,False
+trend,Stable,External_Investment_Share_Health care and social assistance [62],0.0,0.0,False
+trend,Stable,External_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+trend,Stable,External_Investment_Share_Management of companies and enterprises [55],0.0,0.0,False
+trend,Stable,External_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+trend,Stable,"External_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.0,0.0,False
+trend,Stable,External_Investment_Share_Other services (except public administration) [81],0.0,0.0,False
+trend,Stable,"External_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+trend,Stable,External_Investment_Share_Public administration [91],0.0,0.0,False
+trend,Stable,External_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+trend,Stable,External_Investment_Share_Retail trade [44-45],0.0,0.0,False
+trend,Stable,External_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+trend,Stable,External_Investment_Share_Utilities [22],0.0,0.0,False
+trend,Stable,External_Investment_Share_Wholesale trade [41],0.0,0.0,False
+trend,Stable,GDP_Share_Lag1,-0.5351190362131779,-4.6830853112306166,True
+trend,Stable,GDP_Share_Change_Lag1,0.0,0.0,False
+magnitude,Magnitude,Own_Investment_Share_Accommodation and food services [72],-0.0,-0.0,False
+magnitude,Magnitude,"Own_Investment_Share_Administrative and support, waste management and remediation services [56]",-0.0,-0.0,False
+magnitude,Magnitude,"Own_Investment_Share_Agriculture, forestry, fishing and hunting [11]",-0.0,-0.0,False
+magnitude,Magnitude,"Own_Investment_Share_Arts, entertainment and recreation [71]",-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Construction [23],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Educational services [61],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Finance and insurance [52],0.0,0.0,False
+magnitude,Magnitude,Own_Investment_Share_Health care and social assistance [62],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Information and cultural industries [51],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Management of companies and enterprises [55],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Manufacturing [31-33],-0.0,-0.0,False
+magnitude,Magnitude,"Own_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",0.00666032956113954,0.03456870651280237,True
+magnitude,Magnitude,Own_Investment_Share_Other services (except public administration) [81],-0.0,-0.0,False
+magnitude,Magnitude,"Own_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+magnitude,Magnitude,Own_Investment_Share_Public administration [91],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Real estate and rental and leasing [53],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Retail trade [44-45],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Transportation and warehousing [48-49],0.0,0.0,False
+magnitude,Magnitude,Own_Investment_Share_Utilities [22],-0.0,-0.0,False
+magnitude,Magnitude,Own_Investment_Share_Wholesale trade [41],-0.0,-0.0,False
+magnitude,Magnitude,External_Investment_Share_Accommodation and food services [72],0.010386104185941419,4.549040838707454,True
+magnitude,Magnitude,"External_Investment_Share_Administrative and support, waste management and remediation services [56]",0.0,0.0,False
+magnitude,Magnitude,"External_Investment_Share_Agriculture, forestry, fishing and hunting [11]",0.0,0.0,False
+magnitude,Magnitude,"External_Investment_Share_Arts, entertainment and recreation [71]",0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Construction [23],0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Educational services [61],0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Finance and insurance [52],0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Health care and social assistance [62],0.028518417221038293,5.208958888816618,True
+magnitude,Magnitude,External_Investment_Share_Information and cultural industries [51],0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Management of companies and enterprises [55],-0.0,-0.0,False
+magnitude,Magnitude,External_Investment_Share_Manufacturing [31-33],0.0,0.0,False
+magnitude,Magnitude,"External_Investment_Share_Mining, quarrying, and oil and gas extraction [21]",-0.0,-0.0,False
+magnitude,Magnitude,External_Investment_Share_Other services (except public administration) [81],-0.0,-0.0,False
+magnitude,Magnitude,"External_Investment_Share_Professional, scientific and technical services [54]",0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Public administration [91],0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Real estate and rental and leasing [53],0.0,0.0,False
+magnitude,Magnitude,External_Investment_Share_Retail trade [44-45],0.026633618991862864,7.661459601454132,True
+magnitude,Magnitude,External_Investment_Share_Transportation and warehousing [48-49],-0.0,-0.0,False
+magnitude,Magnitude,External_Investment_Share_Utilities [22],0.0008403255281377206,0.05420328198063697,True
+magnitude,Magnitude,External_Investment_Share_Wholesale trade [41],0.0,0.0,False
+magnitude,Magnitude,GDP_Share_Lag1,0.14228590773425587,1.2452127459729474,True
+magnitude,Magnitude,GDP_Share_Change_Lag1,0.0,0.0,False

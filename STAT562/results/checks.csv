@@ -1,0 +1,41 @@
+Group,Check,Passed,Value,Reference,Tolerance,Detail
+computation,"4200 sector records, 2006–2026",True,,,,4200
+computation,538 missing entries estimated,True,,,,538
+computation,Initial/additional interpolation/extrapolation/zero counts,True,,,,"[('Before imputation', 0, 538), ('Initial interpolation', 392, 146), ('Additional interpolation', 105, 41), ('Linear extrapolation', 20, 21), ('Zero-value assumption', 21, 0)]"
+computation,Original observed amounts unchanged,True,,,,No normalization of observed or complete rows
+computation,No unresolved missing or negative processed amounts,True,,,,Full reconstruction audit supplied
+computation,130 training and 40 testing rows,True,,,,2008–2020 / 2021–2024
+computation,42 candidate inputs,True,,,,20 own + 20 external + 2 GDP lags
+computation,All 17 games converged,True,,,,Numerical single-start criterion only
+computation,All candidate allocations feasible,True,,,,Budget and training-derived bounds
+computation,Historical game features equal model panel,True,,,,1.1102230246251565e-16
+PDF,Direction C,True,0.0719685673001151,0.0719686,5e-08,
+PDF,Direction CV log loss,True,1.0745000801716755,1.0745,5e-07,
+PDF,Direction test log loss,True,0.9998816886499726,0.999882,5e-07,
+PDF,Direction accuracy,True,0.4,0.4,1e-12,
+PDF,Magnitude alpha,True,0.1,0.1,1e-12,
+PDF,Magnitude CV MSE,True,0.1486195984894671,0.14862,5e-07,
+PDF,GDP-lags CV MSE,True,0.1640535885314173,0.164054,5e-07,
+PDF,Magnitude test MSE,True,0.1234759628337672,0.123476,5e-07,
+PDF,Magnitude test RMSE,True,0.3513914666490455,0.351391,5e-07,
+PDF,Budget-adjusted entries,True,516.0,516.0,0.0,
+PDF,Mean budget error before (%),True,0.9870005149079718,0.987,0.0005,
+PDF,Mean budget error after (%),True,0.0004649201140533,0.0005,5e-05,
+PDF,Direction selected features,True,5.0,5.0,0.0,
+PDF,Magnitude selected features,True,6.0,6.0,0.0,
+PDF,Alberta years with higher payoff,True,7.0,7.0,0.0,
+PDF,Alberta mean payoff difference,True,-0.0004351990600099,-0.000435,5e-07,
+PDF,Alberta test years with higher payoff,True,4.0,4.0,0.0,
+PDF,Ontario years with higher payoff,True,2.0,2.0,0.0,
+PDF,Ontario mean payoff difference,True,-0.0031517081707759,-0.003152,5e-07,
+PDF,Ontario test years with higher payoff,True,0.0,0.0,0.0,
+independent,Original input SHA256: Capital_Expenditures_2006_2026.csv,True,0.0,,,
+independent,Original input SHA256: Final_Dataset.csv,True,0.0,,,
+independent,Reference PDF SHA256,True,0.0,,,
+independent,Stored parameters reproduce held-out probabilities,True,5.551115123125783e-16,,,
+independent,Stored parameters reproduce magnitude predictions,True,1.4710455076283324e-15,,,
+independent,Observed amounts preserved,True,0.0,,,
+independent,Independent calculation reproduces every saved game payoff,True,1.3444106938820255e-16,,,
+independent,All candidate allocations feasible,True,0.0,,,
+independent,All rounded PDF numeric comparisons match,True,0.0,,,
+independent,All computation-stage checks pass,True,0.0,,,

@@ -1,0 +1,4 @@
+Fold,Train_Start,Train_End,Validation_Start,Validation_End,Train_N,Validation_N
+1,2008,2012,2013,2015,50,30
+2,2008,2015,2016,2018,80,30
+3,2008,2018,2019,2020,110,20
