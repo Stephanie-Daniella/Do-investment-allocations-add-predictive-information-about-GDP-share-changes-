@@ -133,7 +133,12 @@ def reconstruct(capital, max_year, method='last', core=False):
     if not np.allclose(shares.sum(axis=1),1,atol=1e-12): raise AssertionError('Shares do not add up.')
     return shares.sort_index(),total,audit
 
-def make_panel(gdp,shares,totals,epsilon=.05,reference='91',investment_lag=0):
+def make_panel(gdp,shares,totals,epsilon=.05,reference=None,investment_lag=0):
+    """Keep all 42 original predictors by default, including both GDP lags.
+
+    Omitting a reference share changes the L1 penalty parameterization. It is an
+    explicitly labeled sensitivity, not a correction to the original 42 inputs.
+    """
     sectors = list(shares.columns)
     records=[]
     for year in sorted(shares.index.get_level_values('Year').unique()):
@@ -157,7 +162,7 @@ def make_panel(gdp,shares,totals,epsilon=.05,reference='91',investment_lag=0):
     g['Trend']=np.select([g.GDP_Share_Change>epsilon,g.GDP_Share_Change < -epsilon],['Increase','Decrease'],default='Stable')
     panel=g.merge(investment,on=['Year','Province'],validate='one_to_one').dropna(subset=LAGS+['GDP_Share_Change'])
     panel=panel.sort_values(['Year','Province']).reset_index(drop=True)
-    if reference not in sectors: raise ValueError('Reference sector missing.')
+    if reference is not None and reference not in sectors: raise ValueError('Reference sector missing.')
     own=['Own_'+j for j in sectors if j!=reference]
     external=['External_'+j for j in sectors if j!=reference]
     specs={'lags':LAGS,'own':LAGS+own,'full':LAGS+own+external}

@@ -20,6 +20,9 @@ def verify_and_summarize(root):
     manifest=json.loads((out/'input_manifest.json').read_text())
     for file in manifest['inputs']:
         checks.append({'Check':'Input SHA256 '+file['name'],'Passed':hashlib.sha256((root/'data'/file['name']).read_bytes()).hexdigest()==file['sha256'],'Maximum_Error':0})
+    expected=['Own_'+s for s in state['shares'].columns]+['External_'+s for s in state['shares'].columns]+['GDP_Share_Lag1','GDP_Share_Change_Lag1']
+    checks.append({'Check':'Main model retains 20 own shares, 20 external shares and both GDP lag predictors',
+                   'Passed':len(b['specs']['full'])==42 and set(b['specs']['full'])==set(expected),'Maximum_Error':0})
     max_feature_error=0.;max_payoff_error=0.
     for y in sorted(b['panel'].Year.unique()):
         a=state['shares'].loc[(y,'Alberta')].to_numpy();o=state['shares'].loc[(y,'Ontario')].to_numpy()
@@ -47,8 +50,6 @@ def verify_and_summarize(root):
     joined=observed.merge(raw,on=['Year','Province','Code'],validate='one_to_one')
     err=float(abs(joined.Original_Million_CAD-joined.Capital_Expenditures_Million_CAD).max())
     checks.append({'Check':'Observed amounts in reconstruction audit exactly preserve raw CSV values','Passed':err<1e-12,'Maximum_Error':err})
-    pd.DataFrame(checks).to_csv(out/'verification_checks.csv',index=False)
-    if not all(r['Passed'] for r in checks): raise AssertionError('A numerical verification check failed.')
     # Per-province performance is explicitly based on only four observations each.
     per=[]
     pr=b['predictions']; tr=pr[(pr.Task=='trend')&(pr.Spec=='full')]
@@ -57,8 +58,9 @@ def verify_and_summarize(root):
                     'Macro_F1':f1_score(df.Trend,df.Prediction,labels=['Decrease','Increase','Stable'],average='macro',zero_division=0),
                     'Log_Loss':log_loss(df.Trend,df[['P_Decrease','P_Increase','P_Stable']].to_numpy(),labels=['Decrease','Increase','Stable'])})
     pd.DataFrame(per).to_csv(out/'main_per_province_classification.csv',index=False)
-    # Coefficients are estimates. ORs below refer to reallocating 1 percentage point
-    # from the omitted reference sector, not increasing one share in isolation.
+    # Coefficients are penalized estimates. Reallocation changes TWO included
+    # shares in the 42-input main model. Contrast beta_j-beta_reference in each
+    # class before contrasting classes. Sector 91 is included, not omitted.
     co=[]
     for (spec,task),pipe in b['models'].items():
         features=b['specs'][spec]; B=np.atleast_2d(pipe[-1].coef_); rawcoef=B/pipe[0].scale_[None,:]
@@ -67,14 +69,28 @@ def verify_and_summarize(root):
             for j,f in enumerate(features): co.append({'Spec':spec,'Task':task,'Response':label,'Feature':f,'Standardized_Coefficient':B[k,j],'Original_Unit_Coefficient':rawcoef[k,j],'Selected':abs(B[k,j])>1e-8})
     pd.DataFrame(co).to_csv(out/'main_coefficients.csv',index=False)
     pipe=b['models']['full','trend'];B=pipe[-1].coef_/pipe[0].scale_[None,:];ix={c:i for i,c in enumerate(pipe[-1].classes_)}
-    ors=[]
+    ors=[];max_or_error=0.;features=b['specs']['full'];x=b['train'][features].iloc[[0]].copy()
+    base_log=pipe.predict_log_proba(x)[0]
     for j,f in enumerate(b['specs']['full']):
         if not f.startswith(('Own_','External_')): continue
-        ors.append({'Feature':f,'Reference_Sector':'91','Reallocation_pp':1,
-                    'OR_Increase_vs_Stable':np.exp(.01*(B[ix['Increase'],j]-B[ix['Stable'],j])),
-                    'OR_Decrease_vs_Stable':np.exp(.01*(B[ix['Decrease'],j]-B[ix['Stable'],j])),
-                    'OR_Increase_vs_Decrease':np.exp(.01*(B[ix['Increase'],j]-B[ix['Decrease'],j]))})
+        reference=f.split('_',1)[0]+'_91'
+        if f==reference: continue
+        reference_index=features.index(reference)
+        delta=.01*(B[:,j]-B[:,reference_index])
+        changed=x.copy();changed.loc[:,f]+=.01;changed.loc[:,reference]-=.01
+        actual_delta=pipe.predict_log_proba(changed)[0]-base_log
+        ratios={}
+        for first,second in [('Increase','Stable'),('Decrease','Stable'),('Increase','Decrease')]:
+            analytic=delta[ix[first]]-delta[ix[second]]
+            calculated=actual_delta[ix[first]]-actual_delta[ix[second]]
+            max_or_error=max(max_or_error,float(abs(analytic-calculated)))
+            ratios['OR_'+first+'_vs_'+second]=np.exp(analytic)
+        ors.append({'Feature':f,'Reference_Sector':'91','Reference_Is_Omitted':False,'Reallocation_pp':1,**ratios})
     pd.DataFrame(ors).to_csv(out/'reallocation_odds_ratios.csv',index=False)
+    checks.append({'Check':'Reallocation odds ratios agree with changing both included investment shares',
+                   'Passed':max_or_error<1e-10,'Maximum_Error':max_or_error})
+    pd.DataFrame(checks).to_csv(out/'verification_checks.csv',index=False)
+    if not all(r['Passed'] for r in checks): raise AssertionError('A numerical verification check failed.')
     summary=pd.read_csv(out/'game_summary.csv');feas=pd.read_csv(out/'historical_feasibility.csv')
     starts=pd.read_csv(out/'game_multistart_allocations.csv')
     boot=pd.read_csv(out/'game_bootstrap_uncertainty.csv')
@@ -88,6 +104,9 @@ def verify_and_summarize(root):
             'estimates_from_own_past':int(audit.Method.eq('estimated_own_last_share').sum()),
             'estimates_from_observed_peers':int(audit.Method.eq('estimated_current_observed_peer_median').sum()),
             'train_rows':len(b['train']),'test_rows':len(b['test']),'full_predictors':len(b['specs']['full']),
+            'predictor_names':b['specs']['full'],'own_predictors':20,'external_predictors':20,
+            'gdp_lag_predictors':['GDP_Share_Lag1','GDP_Share_Change_Lag1'],
+            'omitted_reference_in_main':None,'numerical_check_count':len(checks),
             'main_annual_games':int(summary.Variant.eq('minmax_proxy').sum()),
             'main_games_passing_numerical_checks':int(summary.loc[summary.Variant.eq('minmax_proxy'),'Passed_Local_And_Sampled_Checks'].sum()),
             'historically_infeasible_2024':feas[feas.Variant.eq('minmax_proxy')&feas.Year.eq(2024)].to_dict('records'),
@@ -110,7 +129,8 @@ def figures(root):
         ax.invert_yaxis();ax.set_title(title,fontsize=11);ax.set_xlabel('Lower is better')
         ax.set_xlim(0,float(values.max())*1.17)
         for i,v in enumerate(values): ax.text(v+float(values.max())*.02,i,f'{v:.4f}',va='center',fontsize=9)
-    fig.suptitle('Actual 2021-2024 holdout: 40 province-year observations',fontsize=13)
+    predictors=json.loads((out/'findings.json').read_text())['full_predictors']
+    fig.suptitle(f'Main model: {predictors} predictors\nActual 2021-2024 holdout: 40 province-year observations',fontsize=12)
     fig.savefig(figdir/'model_comparison.png',dpi=170);plt.close(fig)
     intervals=pd.read_csv(out/'paired_test_uncertainty.csv')
     fig,axes=plt.subplots(1,2,figsize=(10,4.4),layout='constrained')

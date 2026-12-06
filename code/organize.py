@@ -87,7 +87,7 @@ def consolidate(source,destination):
         provenance[f.stem]=json.loads(f.read_text());catalog[f.name]='provenance.json/'+f.stem
     provenance['actual_input_gradient_checks']=pd.read_csv(source/'actual_input_gradient_checks.csv').to_dict('records')
     catalog['actual_input_gradient_checks.csv']='provenance.json/actual_input_gradient_checks'
-    provenance['organization']={'description':'Presentation and export consolidation only; statistical procedures and values retained.',
+    provenance['organization']={'description':'Consolidated outputs of the completed actual-data rerun; computed rows and values retained without alteration.',
         'source_catalog':catalog,'source_sha256':{name:digest(source/name) for name in catalog},'consolidation_checks':validations}
     (destination/'provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n')
     figdir=destination/'figures';figdir.mkdir(exist_ok=True)
@@ -101,22 +101,29 @@ def consolidate(source,destination):
 def read_views(root):
     root=Path(root);a=root/'appendix'
     provenance=json.loads((a/'provenance.json').read_text())
+    if provenance['findings'].get('full_predictors')!=42:
+        raise ValueError('Saved results are not the 42-predictor main specification. Run python run_project.py --recompute.')
     metrics=pd.read_csv(a/'models/metrics.csv'); main=metrics[metrics.Experiment.eq('main')]
+    selection=pd.read_csv(a/'models/temporal_selection.csv')
+    counts=selection.groupby(['Experiment','Spec']).Feature.nunique()
     names={'baseline':'Historical baseline','lags':'GDP lags only','own':'GDP lags + own investment','full':'GDP lags + own + external investment'}
     order=['baseline','lags','own','full']
     performance=main[main.Task.eq('trend')][['Spec','Log_Loss','Accuracy','Macro_F1']].merge(main[main.Task.eq('magnitude')][['Spec','RMSE']],on='Spec')
     performance=performance.set_index('Spec').reindex(order).reset_index()
     performance['Model']=performance.Spec.map(names)
-    performance=performance[['Model','Log_Loss','Accuracy','Macro_F1','RMSE']]
+    performance['Predictors']=performance.Spec.map(lambda spec:0 if spec=='baseline' else int(counts.loc[('main',spec)]))
+    performance=performance[['Model','Predictors','Log_Loss','Accuracy','Macro_F1','RMSE']]
     uncertainty=pd.read_csv(a/'models/paired_uncertainty.csv')
     key_uncertainty=uncertainty[uncertainty.Experiment.eq('main')&uncertainty.Candidate.eq('full')&uncertainty.Reference.eq('lags')&uncertainty.Year_Block_Length.eq(1)]
     key_uncertainty=key_uncertainty[['Task','Mean_Loss_Difference','Lower_95','Upper_95']]
     annual=pd.read_csv(a/'game/annual_results.csv')
     game=annual[annual.Variant.eq('minmax_proxy')&annual.Year.eq(2024)][['Province','Historical_Feasible','Projected_Historical_Payoff','Candidate_Payoff','Difference_From_Feasible_Projected_Historical','Passed_Checks','Strategy_Distance_Across_Starts']]
-    variants={'main':'Main: threshold 0.05 pp','epsilon_0025':'Threshold 0.025 pp','epsilon_010':'Threshold 0.10 pp','past_mean':'Past-mean reconstruction','observed_core':'Observed industry groups; no imputation','reference_manufacturing':'Manufacturing reference','investment_lag1':'Investment lagged one year'}
+    variants={'main':'Main: threshold 0.05 pp','epsilon_0025':'Threshold 0.025 pp','epsilon_010':'Threshold 0.10 pp','past_mean':'Past-mean reconstruction','observed_core':'Observed industry groups; no imputation','reference_public_admin':'Public administration reference (40 predictors)','reference_manufacturing':'Manufacturing reference (40 predictors)','investment_lag1':'Investment lagged one year'}
     sensitivity=metrics[metrics.Spec.eq('full')&metrics.Task.eq('trend')][['Experiment','Log_Loss','Accuracy']].merge(metrics[metrics.Spec.eq('full')&metrics.Task.eq('magnitude')][['Experiment','RMSE']],on='Experiment')
     sensitivity['Analysis']=sensitivity.Experiment.map(variants)
-    sensitivity=sensitivity[['Analysis','Log_Loss','Accuracy','RMSE']]
+    if sensitivity.Analysis.isna().any():raise ValueError('Unlabeled sensitivity specification.')
+    sensitivity['Predictors']=sensitivity.Experiment.map(lambda exp:int(counts.loc[(exp,'full')]))
+    sensitivity=sensitivity[['Analysis','Predictors','Log_Loss','Accuracy','RMSE']]
     return {'provenance':provenance,'metrics':metrics,'performance':performance,'uncertainty':key_uncertainty,'game':game,'sensitivity':sensitivity,'annual':annual}
 
 def verify_inputs(root):

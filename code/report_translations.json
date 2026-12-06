@@ -1,121 +1,531 @@
 [
-  ["STAT562｜整合版分析", "STAT562 | Integrated Analysis"],
-  ["STAT562 · 实际数据分析", "STAT562 · Analysis of observed data"],
-  ["投资配置能否增加 GDP 份额变化的预测信息？", "Do investment allocations add predictive information about GDP share changes?"],
-  ["相对只使用 GDP 历史信息，完整模型的额外优势尚不稳定；通过数值检查的均衡候选也不足以确定唯一投资配置。", "The full model does not show a stable advantage over GDP history alone. Numerically checked equilibrium candidates also do not identify a unique investment allocation."],
-  ["计算结果沿用已核验的修正版。此次仅整合结构、表格和阅读顺序，未改变原始数据、模型或数值。", "The calculations come from the verified revised analysis. The report reorganizes the structure, tables and reading order while retaining the original data, models and numerical results."],
-  ["研究设计", "Study design"],
-  ["模型结果", "Model results"],
-  ["不确定性", "Uncertainty"],
-  ["博弈结果", "Game results"],
-  ["展开附录", "Appendices"],
-  ["1. 研究设计与数据", "1. Study design and data"],
-  ["使用提供的两份 CSV：投资表 11,430 行，GDP 表 190 行。其记录与原 notebook 对应，原结果已复现。GDP 份额的分母为", "The two supplied CSV files contain 11,430 investment rows and 190 GDP rows. They match the records used in the original notebook, whose results have been reproduced. The GDP share denominator is "],
-  ["10 个省的 GDP 合计", "the combined GDP of the ten provinces"],
-  ["，不包含三个地区。", ", excluding the three territories."],
-  ["训练期为", "Training uses "],
-  ["2008–2020 年，{train_rows} 条省—年记录", "2008–2020, with {train_rows} province-year observations"],
-  ["；测试期为", ". Testing uses "],
-  ["2021–2024 年，{test_rows} 条记录", "2021–2024, with {test_rows} observations"],
-  ["。用同一时间验证方案比较方向分类与变化幅度预测，再将其用于 Alberta 与 Ontario 的投资配置博弈。", ". The same temporal validation design evaluates direction classification and magnitude prediction. The fitted models then inform an investment allocation game between Alberta and Ontario."],
-  ["主方案使用同期投资，属于回顾性的预测与关联分析。用于建模的 3,800 条行业记录中，有 {estimated_capital_rows} 条缺失值经过明确标记的统计重建；另保留完全观测行业分组的对照。2025–2026 年投资记录不参与分析。", "The main specification uses contemporaneous investment, so it is a retrospective predictive and associational analysis. Among the 3,800 sector records used for modeling, {estimated_capital_rows} missing values undergo statistical reconstruction with explicit estimate flags. A sensitivity analysis uses fully observed sector groups. Investment records for 2025–2026 are excluded."],
-  ["2. 模型结果：与历史信息对照一起看", "2. Model results alongside GDP history benchmarks"],
-  ["模型", "Model"],
-  ["方向 Log loss", "Direction log loss"],
-  ["准确率", "Accuracy"],
-  {"source":"Macro-F1", "zh":"宏平均 F1", "en":"Macro F1"},
-  ["幅度 RMSE（百分点）", "Magnitude RMSE (pp)"],
-  ["历史均值／频率基线", "Historical mean / class-frequency baseline"],
-  ["仅 GDP 历史信息", "GDP history only"],
-  ["GDP 历史＋本省投资", "GDP history + own investment"],
-  ["GDP 历史＋本省及外省投资", "GDP history + own and external investment"],
-  ["完整模型的概率预测优于历史频率基线，但分类准确率仍为 40%，仅使用 GDP 历史信息的模型为 47.5%。完整模型对 16 个实际下降只识别正确 1 个；不能将较低的 Log loss 写成已经可靠区分上涨和下跌。", "The full model has lower probability loss than the historical class-frequency baseline, but its classification accuracy is 40%, compared with 47.5% for GDP history alone. It correctly identifies only 1 of 16 observed decreases. Lower log loss does not establish reliable discrimination between increases and decreases."],
-  ["幅度模型加入本省投资后 RMSE 较低；继续加入外省投资未进一步降低这一测试集上的幅度误差。", "Adding own investment reduces magnitude RMSE. Adding external investment does not further reduce magnitude error in this test sample."],
-  ["展开模型比较图", "Expand the model comparison chart"],
-  ["四个模型在实际测试集上的概率误差与幅度误差", "Probability and magnitude errors for four models on the observed test sample"],
-  ["3. 改善是否稳定？", "3. Is the improvement stable?"],
-  ["下表集中比较“完整模型”与“仅 GDP 历史信息”。差异为负有利于完整模型，两个区间都包含零，因此现有测试数据不足以支持稳定的额外预测优势。", "The table compares the full model with GDP history alone. Negative loss differences favor the full model. Both intervals include zero, so the available test data do not establish a stable additional predictive advantage."],
-  ["完整模型减去 GDP 历史模型", "Full model minus GDP history model"],
-  ["平均差异", "Mean difference"],
-  ["95% 区间下限", "95% interval lower bound"],
-  ["95% 区间上限", "95% interval upper bound"],
-  ["方向：Log loss 差异", "Direction: log loss difference"],
-  ["幅度：MSE 差异", "Magnitude: MSE difference"],
-  ["95% 条件区间来自对实际完整年份簇的 5,000 次重采样，同年 10 省保持在一起。测试期只有 4 年，这些区间用于描述不确定性，不构成强显著性证据；长度为 2 的年份区块及其他参照模型见附录。", "The conditional 95% intervals use 5,000 resamples of complete observed year clusters, keeping all ten provinces together within each year. Only four test years are available. These intervals describe uncertainty and do not provide strong significance evidence. The appendix includes blocks of two years and other benchmark models."],
-  ["展开全部主要成对比较图", "Expand the main paired comparison chart"],
-  ["完整模型相对不同参照的成对误差差异与条件区间", "Paired loss differences and conditional intervals for the full model against different benchmarks"],
-  ["4. 博弈结果：保留候选与不确定性", "4. Game results and uncertainty about candidate allocations"],
-  ["主方案的 {passed} 个年度游戏通过局部最优反应与额外抽样偏离检查。不同起点仍得到不同配置，因此应报告为", "All {passed} annual games in the main specification pass local best-response and additional sampled deviation checks. Different starts still produce different allocations, so they should be reported as "],
-  ["近似均衡候选", "approximate equilibrium candidates"],
-  ["。这些检查不证明全局性、唯一性或实施后的经济收益。", ". These checks do not establish global validity, uniqueness or economic gains after implementation."],
-  ["省份", "Province"],
-  ["投影历史收益指标", "Projected historical proxy score"],
-  ["候选收益指标", "Candidate proxy score"],
-  ["差值（模型内部指标）", "Difference (model proxy)"],
-  {"source":"Alberta", "zh":"阿尔伯塔", "en":"Alberta"},
-  {"source":"Ontario", "zh":"安大略", "en":"Ontario"},
-  ["2024 年模型内部收益指标。原始历史策略有部分行业超出训练期边界，因此此处统一使用投影到相同可行集合后的历史策略作为参照。Alberta 和 Ontario 原始策略分别有 {alberta_violations} 与 {ontario_violations} 个越界行业；原始历史比较仍完整保留在附录。", "Model proxy scores for 2024. Some sectors in the raw historical allocations fall outside the training bounds. The comparison therefore projects history onto the same feasible set. The raw Alberta and Ontario allocations have {alberta_violations} and {ontario_violations} out-of-bounds sectors, respectively. The appendix retains the comparisons with raw history."],
-  ["2024 年三组数值起点得到的投资配置，展示配置差异", "Investment allocations from three numerical starts in 2024, showing differences across candidates"],
-  ["收益函数仍是“预测幅度 × 上涨与下跌概率之差”的 proxy 指标，不能直接视为期望 GDP 增益。替代的带符号变化 LASSO 保留 0 个非零系数，其零 gap 反映该模型收益不随配置变化，不能解释成投资优势。", "The payoff remains a proxy: predicted magnitude multiplied by the difference between increase and decrease probabilities. It does not directly estimate an expected GDP gain. The alternative signed-change LASSO retains 0 nonzero slope coefficients. Its zero deviation gap reflects a payoff that stays constant across allocations, rather than evidence of an investment advantage."],
-  ["5. 论文结论与待补信息", "5. Conclusions and missing documentation"],
-  ["目前可以写成一条完整主线：", "The findings support the following interpretation: "],
-  ["投资配置在部分测试指标上改善了预测，但相对 GDP 历史信息的增量优势不稳定；预测不确定性和模型对部分配置不敏感，限制了博弈策略的可识别性。", "Investment allocations improve some test metrics, but their incremental advantage over GDP history is unstable. Predictive uncertainty and the model’s insensitivity to some allocations limit the identification of game strategies."],
-  ["仍需向数据整理者确认 Statistics Canada 原表编号、下载／修订日期、GDP 价格与单位口径，以及投资状态代码的官方定义。这些元数据没有在 CSV 中给出，也没有被推测补写。", "The data compiler still needs to confirm the original Statistics Canada table identifiers, download or revision dates, GDP price basis and units, and official definitions of investment status codes. The CSV files do not supply this metadata, and the analysis does not invent it."],
-  ["附录：按需要展开", "Appendices: expand as needed"],
-  ["A. 方法与数据处理", "A. Methods and data processing"],
-  ["扩展窗口依次为 2008–2012／2013–2015、2008–2015／2016–2018、2008–2018／2019–2020。标准化和模型在每折单独拟合，使用相同模型族与原有 50 个惩罚候选；不收敛的候选不得被选中。幅度预测在验证、测试中一致截断为非负。", "The expanding train / validation windows are 2008–2012 / 2013–2015, 2008–2015 / 2016–2018, and 2008–2018 / 2019–2020. Each fold fits its own scaling and model, using the same model families and the original 50 penalty candidates. Candidates that fail to converge are excluded. Magnitude predictions are clipped to nonnegative values consistently in validation and testing."],
-  ["缺失重建只使用本省过去已观测份额；没有本省历史时使用同年已观测其他省的中位数作为剩余预算分配权重。原始金额与处理后金额分列，估计值逐行标记。删除各截止年份之后的实际记录，早期重建值保持不变。主模型将公共管理行业作为参照，共 40 个预测变量；更换制造业参照的结果也予以保留。", "Reconstruction uses a province’s previously observed shares. If no own history exists, currently observed peer medians provide weights for allocating the residual budget. The audit stores raw and processed amounts separately and flags each estimate. Removing actual records after each cutoff leaves earlier reconstructions unchanged. The main model uses public administration as the reference sector and has 40 predictors. The analysis also retains a manufacturing-reference sensitivity."],
-  ["训练期另做 100 次实际相邻年份区块重采样，固定已选惩罚参数后重拟合，记录变量选择频率。博弈保留当前策略、多起点、独立偏离检查；其中 20 次训练重采样重新求解均衡。数值起点和重采样记录均不视为新增经济观测。", "Training stability uses 100 resamples of observed adjacent-year blocks. Models are refitted with the selected penalties fixed, and variable selection frequencies are recorded. Game checks retain the current strategy and use multiple starts and independent deviations. Twenty training resamples re-solve the equilibrium problem. Numerical starts and resampled records do not count as new economic observations."],
-  ["训练年份的游戏是使用训练期最终模型的回顾性情景。CSV 缺少真实发布日期与修订信息，不能声称实时提前预测或因果政策效果。", "Games for training years are retrospective scenarios using the final training models. The CSV files lack actual release dates and revision information, so the study cannot claim real-time advance forecasting or causal policy effects."],
-  ["B. 所有稳健性对照", "B. All robustness comparisons"],
-  ["分析设置", "Specification"],
-  ["幅度 RMSE", "Magnitude RMSE"],
-  ["主方案：阈值 0.05 个百分点", "Main: threshold of 0.05 pp"],
-  ["阈值 0.025 个百分点", "Threshold of 0.025 pp"],
-  ["阈值 0.10 个百分点", "Threshold of 0.10 pp"],
-  ["使用过去均值重建缺失值", "Past-mean reconstruction"],
-  ["完全观测行业分组，不填补缺失值", "Fully observed sector groups, without imputation"],
-  ["制造业作为参照行业", "Manufacturing reference sector"],
-  ["投资滞后一年", "Investment lagged by one year"],
-  ["阈值改变会改变类别比例与分类任务，不能直接挑选最高测试准确率作为新主方案。过去均值、参照行业、完全观测分组和滞后投资的结果全部保留。边界与替代收益的敏感性检查限于 2024 年。", "Changing the threshold changes class proportions and the classification task. The highest test accuracy should not be used to choose a new main specification. All past-mean, reference-sector, observed-group and lagged-investment results are retained. Sensitivities for allocation bounds and alternative payoffs are limited to 2024."],
-  ["C. 数值核验与原 notebook 的关系", "C. Numerical checks and the original notebook"],
-  ["检查", "Check"],
-  ["通过", "Passed"],
-  ["最大误差", "Maximum error"],
-  ["是", "Yes"],
-  ["否", "No"],
-  {"source":"Input SHA256 Capital_Expenditures_2006_2026.csv", "zh":"输入 SHA256：Capital_Expenditures_2006_2026.csv", "en":"Input SHA256: Capital_Expenditures_2006_2026.csv"},
-  {"source":"Input SHA256 Final_Dataset.csv", "zh":"输入 SHA256：Final_Dataset.csv", "en":"Input SHA256: Final_Dataset.csv"},
-  {"source":"Game feature vectors agree with actual panel", "zh":"博弈特征向量与实际面板一致", "en":"Game feature vectors agree with the actual panel"},
-  {"source":"Analytical payoff agrees with sklearn predictions", "zh":"解析收益与 sklearn 预测一致", "en":"Analytical payoff agrees with sklearn predictions"},
-  {"source":"Removing actual future records leaves earlier inputs unchanged", "zh":"删除实际未来记录后，早期输入不变", "en":"Removing actual future records leaves earlier inputs unchanged"},
-  {"source":"Analytical gradient matches numerical differentiation at actual inputs", "zh":"实际输入处的解析梯度与数值微分一致", "en":"Analytical gradient matches numerical differentiation at actual inputs"},
-  {"source":"Candidate strategies sum to one and respect bounds", "zh":"候选策略的份额和为 1 且满足边界", "en":"Candidate strategies sum to one and respect the bounds"},
-  {"source":"Observed amounts in reconstruction audit exactly preserve raw CSV values", "zh":"重建记录中的已观测金额与原始 CSV 完全一致", "en":"Observed amounts in the reconstruction audit exactly preserve raw CSV values"},
-  ["原 notebook 的测试准确率 0.40、Log loss 0.999882、幅度 MSE 0.123476 已由两份实际 CSV 复现。整合版正文使用修正版结果；两版模型处理方式不同，不能把数值差异全部归因于单一修正。", "The two actual CSV files reproduce the original notebook’s test accuracy of 0.40, log loss of 0.999882 and magnitude MSE of 0.123476. The main report uses the revised results. Multiple processing choices differ between the two versions, so the numerical differences cannot all be attributed to a single correction."],
-  ["本次整理将按实验重复导出的指标与预测合并，调参、类别报告、选择稳定性分别集中保存；博弈的收益、可行性与验证合并到同一年度结果表。源表的对应关系与校验记录保存在", "The package consolidates duplicated experiment metrics and predictions, and groups tuning, classification reports and selection stability separately. It combines game payoffs, feasibility and validation in one annual results table. Source-table mappings and verification records are stored in "],
-  ["D. 查看证据表与复现说明", "D. Evidence tables and reproduction"],
-  ["模型：", "Models: "],
-  ["全部指标", "all metrics"],
-  ["逐行预测", "individual predictions"],
-  ["成对不确定性", "paired uncertainty"],
-  ["类别表现", "class performance"],
-  ["博弈：", "Game: "],
-  ["合并年度结果", "combined annual results"],
-  ["投资配置", "investment allocations"],
-  ["不同起点", "multiple starts"],
-  ["重采样摘要", "bootstrap summary"],
-  ["数据与检查：", "Data and checks: "],
-  ["逐行重建记录", "individual reconstruction records"],
-  ["未来信息检查", "future-information checks"],
-  ["输入与运行来源记录", "input and run provenance"],
-  ["运行：打开同目录的", "To run the project, open "],
-  ["；默认读取已有核验结果，将", " in the same directory. It reads the verified saved results by default. Set "],
-  ["改为", " to "],
-  ["可从原始 CSV 重跑。命令行使用", " to recompute from the original CSV files. From the command line, use "],
-  ["，依赖安装说明见", ". Dependency installation instructions are in "],
-  ["、", ", "],
-  ["。", "."],
-  ["本页图表内嵌，可单独阅读。证据表链接与代码运行需保留完整文件包。原始数据、统计模型和核心数值沿用已核验修正版；未新增经济观测或预测结果。", "Figures are embedded, so this page can be read on its own. Keep the full package to open evidence-table links and run the code. The original data, statistical models and core numerical results come from the verified revised analysis. No new economic observations or prediction results have been added."],
-  ["报告导航", "Report navigation"]
+  [
+    "STAT562｜资本投资与 GDP 份额",
+    "STAT562 | Capital Investment and GDP Shares"
+  ],
+  [
+    "STAT562 · 项目分析",
+    "STAT562 · Project analysis"
+  ],
+  [
+    "资本投资能否帮助预测省级 GDP 份额变化？",
+    "Can capital investment help predict changes in provincial GDP shares?"
+  ],
+  [
+    "我们比较仅用 GDP 历史信息的模型和加入投资结构的模型，并用拟合结果分析阿尔伯塔与安大略的投资配置。",
+    "We compare a model based on GDP history with models that add investment composition, then use the fitted models to study allocation in Alberta and Ontario."
+  ],
+  [
+    "数据覆盖 2006–2024 年。主模型有 42 个预测变量，测试集包含 40 条省—年记录。",
+    "The data cover 2006–2024. The main model has 42 predictors, and the test sample contains 40 province-year observations."
+  ],
+  [
+    "研究设计",
+    "Study design"
+  ],
+  [
+    "模型结果",
+    "Model results"
+  ],
+  [
+    "不确定性",
+    "Uncertainty"
+  ],
+  [
+    "博弈结果",
+    "Game results"
+  ],
+  [
+    "展开附录",
+    "Appendices"
+  ],
+  [
+    "1. 数据与模型",
+    "1. Data and models"
+  ],
+  [
+    "两份 CSV 分别包含 11,430 条投资记录和 190 条 GDP 记录。我们计算各省 GDP 占比时，分母使用",
+    "The two CSV files contain 11,430 investment records and 190 GDP records. The denominator for each province’s GDP share is "
+  ],
+  [
+    "10 个省的 GDP 合计",
+    "the combined GDP of the ten provinces"
+  ],
+  [
+    "，不包含三个地区。",
+    ", excluding the three territories."
+  ],
+  [
+    "模型先用",
+    "We fit the models on "
+  ],
+  [
+    "2008–2020 年的 {train_rows} 条省—年记录",
+    "the {train_rows} province-year observations from 2008–2020"
+  ],
+  [
+    "训练，再用",
+    " and test them on "
+  ],
+  [
+    "2021–2024 年的 {test_rows} 条记录",
+    "the {test_rows} observations from 2021–2024"
+  ],
+  [
+    "进行测试。两个模型分别预测份额变化的方向和绝对幅度。",
+    ". The two models predict the direction and absolute magnitude of share changes."
+  ],
+  [
+    "分析只使用 2006–2024 年的投资记录。3,800 条主行业记录中有 {estimated_capital_rows} 条缺失，按附录的方法估算并标记。投资和 GDP 来自同一年，因此这里考察的是回顾性的预测关系。",
+    "The analysis uses investment records from 2006–2024 only. Of the 3,800 main-sector records, {estimated_capital_rows} are missing and are estimated and flagged using the method in the appendix. Investment and GDP refer to the same year, making this a retrospective predictive analysis."
+  ],
+  [
+    "2. 测试结果",
+    "2. Test results"
+  ],
+  [
+    "模型",
+    "Model"
+  ],
+  [
+    "方向 Log loss",
+    "Direction log loss"
+  ],
+  [
+    "准确率",
+    "Accuracy"
+  ],
+  {
+    "source": "Macro-F1",
+    "zh": "宏平均 F1",
+    "en": "Macro F1"
+  },
+  [
+    "幅度 RMSE（百分点）",
+    "Magnitude RMSE (pp)"
+  ],
+  [
+    "历史均值／频率基线",
+    "Historical mean / class-frequency baseline"
+  ],
+  [
+    "仅 GDP 历史信息",
+    "GDP history only"
+  ],
+  [
+    "GDP 历史＋本省投资",
+    "GDP history + own investment"
+  ],
+  [
+    "GDP 历史＋本省及外省投资",
+    "GDP history + own and external investment"
+  ],
+  [
+    "完整模型的 Log loss 为 {full_log_loss}，GDP 历史模型为 {lags_log_loss}。两者的方向准确率分别为 {full_accuracy} 和 {lags_accuracy}。完整模型只识别出 {decrease_total} 次下降中的 {decrease_correct} 次，说明下降类别仍是预测的弱点。",
+    "The full model has log loss of {full_log_loss}, compared with {lags_log_loss} for GDP history alone. Their direction accuracies are {full_accuracy} and {lags_accuracy}, respectively. The full model identifies only {decrease_correct} of {decrease_total} observed decreases, showing a weakness in this class."
+  ],
+  [
+    "本省投资模型的幅度 RMSE 为 {own_rmse} 个百分点，完整模型为 {full_rmse}，GDP 历史模型为 {lags_rmse}。这次测试中，加入外省投资没有继续降低幅度误差。",
+    "Magnitude RMSE is {own_rmse} percentage points for own investment plus GDP history, {full_rmse} for the full model and {lags_rmse} for GDP history alone. Adding external investment does not further reduce magnitude error in this test sample."
+  ],
+  [
+    "展开模型比较图",
+    "Expand the model comparison chart"
+  ],
+  [
+    "四个模型在实际测试集上的概率误差与幅度误差",
+    "Probability and magnitude errors for four models on the observed test sample"
+  ],
+  [
+    "3. 结果的不确定性",
+    "3. Uncertainty"
+  ],
+  [
+    "下表用完整模型的损失减去 GDP 历史模型的损失，负值表示完整模型误差更小。{interval_sentence_zh}测试期只有四年，目前还不能确认投资变量带来了稳定的额外预测优势。",
+    "The table subtracts the GDP-history model’s loss from the full model’s loss. Negative values favor the full model. {interval_sentence_en}With only four test years, the evidence does not establish a stable additional predictive advantage from investment variables."
+  ],
+  [
+    "完整模型减去 GDP 历史模型",
+    "Full model minus GDP history model"
+  ],
+  [
+    "平均差异",
+    "Mean difference"
+  ],
+  [
+    "95% 区间下限",
+    "95% interval lower bound"
+  ],
+  [
+    "95% 区间上限",
+    "95% interval upper bound"
+  ],
+  [
+    "方向：Log loss 差异",
+    "Direction: log loss difference"
+  ],
+  [
+    "幅度：MSE 差异",
+    "Magnitude: MSE difference"
+  ],
+  [
+    "95% 条件区间使用 5,000 次年份簇 bootstrap，每次保留同一年十个省的记录。区间以已拟合模型为条件，未覆盖所有数据重建和模型选择的不确定性。两年区块及其他模型对照见附录。",
+    "The conditional 95% intervals use 5,000 year-cluster bootstrap resamples, keeping the ten provinces together within each sampled year. They condition on the fitted models and do not cover every source of reconstruction or model-selection uncertainty. The appendix includes two-year blocks and other model comparisons."
+  ],
+  [
+    "展开全部主要成对比较图",
+    "Expand the main paired comparison chart"
+  ],
+  [
+    "完整模型相对不同参照的成对误差差异与条件区间",
+    "Paired loss differences and conditional intervals for the full model against different benchmarks"
+  ],
+  [
+    "4. 阿尔伯塔与安大略的投资配置",
+    "4. Investment allocation in Alberta and Ontario"
+  ],
+  [
+    "两个省各自在固定投资预算和行业份额边界内选择配置，其余八个省保持观测到的配置。{main_game_total} 个年度游戏中有 {passed} 个通过局部最优反应和抽样偏离检查。我们将这些结果称为",
+    "Each province chooses sector allocations within a fixed investment budget and sector-share bounds. The other eight provinces retain their observed allocations. Of {main_game_total} annual games, {passed} pass local best-response and sampled deviation checks. We refer to these results as "
+  ],
+  [
+    "近似 Nash 均衡候选",
+    "approximate Nash equilibrium candidates"
+  ],
+  [
+    "。这些数值检查不能证明全局性或唯一性。",
+    ". These numerical checks do not establish global validity or uniqueness."
+  ],
+  [
+    "省份",
+    "Province"
+  ],
+  [
+    "投影历史收益指标",
+    "Projected historical proxy score"
+  ],
+  [
+    "候选收益指标",
+    "Candidate proxy score"
+  ],
+  [
+    "差值（模型内部指标）",
+    "Difference (model proxy)"
+  ],
+  {
+    "source": "Alberta",
+    "zh": "阿尔伯塔",
+    "en": "Alberta"
+  },
+  {
+    "source": "Ontario",
+    "zh": "安大略",
+    "en": "Ontario"
+  },
+  [
+    "表中为 2024 年的模型代理分数。阿尔伯塔和安大略的历史配置分别有 {alberta_violations} 和 {ontario_violations} 个行业超出训练期边界，因此先将历史配置投影到相同可行集合，再与候选配置比较。原始历史配置的比较结果见附录。",
+    "Model proxy scores for 2024. Historical allocations exceed the training bounds in {alberta_violations} Alberta sectors and {ontario_violations} Ontario sectors. We project history onto the same feasible set before comparing it with the candidates. The appendix retains comparisons with raw history."
+  ],
+  [
+    "2024 年三组数值起点得到的投资配置，展示配置差异",
+    "Investment allocations from three numerical starts in 2024, showing differences across candidates"
+  ],
+  [
+    "代理分数等于预测幅度乘以上涨概率与下跌概率之差。该分数用于模型内的配置比较，不能直接当作预期 GDP 份额增益。",
+    "The proxy score multiplies predicted magnitude by the difference between increase and decrease probabilities. It supports comparisons within the fitted model and does not directly estimate expected GDP-share gains."
+  ],
+  [
+    "5. 结论与局限",
+    "5. Conclusions and limitations"
+  ],
+  [
+    "这些结果说明：",
+    "The results suggest that "
+  ],
+  [
+    "投资信息对不同预测指标的作用并不一致。本省投资模型的幅度误差较低，而加入外省投资没有进一步改善这项指标。博弈中的不同起点也给出了不同配置，因此不能据此确定一个唯一的投资方案。",
+    "investment information contributes differently across prediction metrics. The own-investment model has lower magnitude error, and adding external investment does not further improve that measure. Different game starts also produce different allocations, so the analysis does not identify a unique investment plan."
+  ],
+  [
+    "CSV 没有注明 Statistics Canada 原表编号、下载或修订日期、GDP 价格与单位口径，以及投资状态代码的官方定义。这些来源信息仍需向数据整理者确认。",
+    "The CSV files do not specify the original Statistics Canada table identifiers, download or revision dates, GDP price basis and units, or official definitions of investment status codes. These details still need confirmation from the data compiler."
+  ],
+  [
+    "附录",
+    "Appendices"
+  ],
+  [
+    "A. 方法与数据处理",
+    "A. Methods and data processing"
+  ],
+  [
+    "调参采用三组训练／验证窗口：2008–2012／2013–2015、2008–2015／2016–2018、2008–2018／2019–2020。每折单独拟合标准化和模型，并比较 50 个惩罚候选值。未收敛的候选被排除。幅度预测在验证和测试中均截断为非负。",
+    "Tuning uses three train / validation windows: 2008–2012 / 2013–2015, 2008–2015 / 2016–2018, and 2008–2018 / 2019–2020. Each fold fits its own scaling and model and compares 50 penalty candidates. Nonconverged candidates are excluded. Magnitude predictions are clipped to nonnegative values in both validation and testing."
+  ],
+  [
+    "缺失行业按本省过去观测到的份额分配剩余预算。没有本省历史记录时，使用当年已观测其他省份额的中位数作为权重。审计表保留原始金额、处理后金额、估算标记及归一化系数。删除截止年份之后的记录后，早期重建值保持不变。",
+    "Missing sectors receive the residual budget in proportion to previously observed own shares. Where own history is unavailable, current observed peer medians provide the weights. The audit retains raw and processed amounts, estimate flags and normalization factors. Removing records after each cutoff leaves earlier reconstructions unchanged."
+  ],
+  [
+    "模型选择稳定性使用 {model_resamples} 次训练年份重采样，按长度为 2 的循环年份区块抽取，并固定已选惩罚参数。另有 {game_resamples} 次重采样重新求解 2024 年博弈，用于观察候选配置的变化。",
+    "Selection stability uses {model_resamples} resamples of training years in two-year circular blocks, with selected penalties fixed. A further {game_resamples} resamples re-solve the 2024 game to examine changes in candidate allocations."
+  ],
+  [
+    "训练年份的游戏是使用训练期最终模型的回顾性情景。CSV 缺少真实发布日期与修订信息，不能声称实时提前预测或因果政策效果。",
+    "Games for training years are retrospective scenarios using the final training models. The CSV files lack actual release dates and revision information, so the study cannot claim real-time advance forecasting or causal policy effects."
+  ],
+  [
+    "B. 所有稳健性对照",
+    "B. All robustness comparisons"
+  ],
+  [
+    "分析设置",
+    "Specification"
+  ],
+  [
+    "幅度 RMSE",
+    "Magnitude RMSE"
+  ],
+  [
+    "主方案：阈值 0.05 个百分点",
+    "Main: threshold of 0.05 pp"
+  ],
+  [
+    "阈值 0.025 个百分点",
+    "Threshold of 0.025 pp"
+  ],
+  [
+    "阈值 0.10 个百分点",
+    "Threshold of 0.10 pp"
+  ],
+  [
+    "使用过去均值重建缺失值",
+    "Past-mean reconstruction"
+  ],
+  [
+    "完全观测行业分组，不填补缺失值",
+    "Fully observed sector groups, without imputation"
+  ],
+  [
+    "制造业参照（40 变量对照）",
+    "Manufacturing reference (40-predictor comparison)"
+  ],
+  [
+    "投资滞后一年",
+    "Investment lagged by one year"
+  ],
+  [
+    "阈值改变会改变类别比例与分类任务，不能直接挑选最高测试准确率作为新主方案。过去均值、参照行业、完全观测分组和滞后投资的结果全部保留。边界与替代收益的敏感性检查限于 2024 年。",
+    "Changing the threshold changes class proportions and the classification task. The highest test accuracy should not be used to choose a new main specification. All past-mean, reference-sector, observed-group and lagged-investment results are retained. Sensitivities for allocation bounds and alternative payoffs are limited to 2024."
+  ],
+  [
+    "C. 数值核验与原 notebook 的关系",
+    "C. Numerical checks and the original notebook"
+  ],
+  [
+    "检查",
+    "Check"
+  ],
+  [
+    "通过",
+    "Passed"
+  ],
+  [
+    "最大误差",
+    "Maximum error"
+  ],
+  [
+    "是",
+    "Yes"
+  ],
+  [
+    "否",
+    "No"
+  ],
+  {
+    "source": "Input SHA256 Capital_Expenditures_2006_2026.csv",
+    "zh": "输入 SHA256：Capital_Expenditures_2006_2026.csv",
+    "en": "Input SHA256: Capital_Expenditures_2006_2026.csv"
+  },
+  {
+    "source": "Input SHA256 Final_Dataset.csv",
+    "zh": "输入 SHA256：Final_Dataset.csv",
+    "en": "Input SHA256: Final_Dataset.csv"
+  },
+  {
+    "source": "Game feature vectors agree with actual panel",
+    "zh": "博弈特征向量与实际面板一致",
+    "en": "Game feature vectors agree with the actual panel"
+  },
+  {
+    "source": "Analytical payoff agrees with sklearn predictions",
+    "zh": "解析收益与 sklearn 预测一致",
+    "en": "Analytical payoff agrees with sklearn predictions"
+  },
+  {
+    "source": "Removing actual future records leaves earlier inputs unchanged",
+    "zh": "删除实际未来记录后，早期输入不变",
+    "en": "Removing actual future records leaves earlier inputs unchanged"
+  },
+  {
+    "source": "Analytical gradient matches numerical differentiation at actual inputs",
+    "zh": "实际输入处的解析梯度与数值微分一致",
+    "en": "Analytical gradient matches numerical differentiation at actual inputs"
+  },
+  {
+    "source": "Candidate strategies sum to one and respect bounds",
+    "zh": "候选策略的份额和为 1 且满足边界",
+    "en": "Candidate strategies sum to one and respect the bounds"
+  },
+  {
+    "source": "Observed amounts in reconstruction audit exactly preserve raw CSV values",
+    "zh": "重建记录中的已观测金额与原始 CSV 完全一致",
+    "en": "Observed amounts in the reconstruction audit exactly preserve raw CSV values"
+  },
+  [
+    "原 notebook 的测试准确率 0.40、Log loss 0.999882 和幅度 MSE 0.123476 已复现，作为原版对照保留。正文使用当前 42 变量结果。两版在缺失值处理、调参和数值检验等方面存在差异，不能将结果变化归因于单一调整。",
+    "The original notebook’s accuracy of 0.40, log loss of 0.999882 and magnitude MSE of 0.123476 have been reproduced and retained as a comparison. The main report uses the current 42-predictor results. Missing-data processing, tuning and numerical checks differ between versions, so changes in results cannot be attributed to one adjustment alone."
+  ],
+  [
+    "详细指标、预测、调参和选择稳定性分别归档。博弈年度表合并了代理分数、可行性和数值检查。原表映射及一致性检查见",
+    "Metrics, predictions, tuning and selection stability are stored separately. The annual game table combines proxy scores, feasibility and numerical checks. Source mappings and consistency checks are in "
+  ],
+  [
+    "D. 查看证据表与复现说明",
+    "D. Evidence tables and reproduction"
+  ],
+  [
+    "模型：",
+    "Models: "
+  ],
+  [
+    "全部指标",
+    "all metrics"
+  ],
+  [
+    "逐行预测",
+    "individual predictions"
+  ],
+  [
+    "成对不确定性",
+    "paired uncertainty"
+  ],
+  [
+    "类别表现",
+    "class performance"
+  ],
+  [
+    "博弈：",
+    "Game: "
+  ],
+  [
+    "合并年度结果",
+    "combined annual results"
+  ],
+  [
+    "投资配置",
+    "investment allocations"
+  ],
+  [
+    "不同起点",
+    "multiple starts"
+  ],
+  [
+    "重采样摘要",
+    "bootstrap summary"
+  ],
+  [
+    "数据与检查：",
+    "Data and checks: "
+  ],
+  [
+    "逐行重建记录",
+    "individual reconstruction records"
+  ],
+  [
+    "未来信息检查",
+    "future-information checks"
+  ],
+  [
+    "输入与运行来源记录",
+    "input and run provenance"
+  ],
+  [
+    "运行：打开同目录的",
+    "To run the project, open "
+  ],
+  [
+    "；默认读取已有核验结果，将",
+    " in the same directory. It reads the verified saved results by default. Set "
+  ],
+  [
+    "改为",
+    " to "
+  ],
+  [
+    "可从原始 CSV 重跑。命令行使用",
+    " to recompute from the original CSV files. From the command line, use "
+  ],
+  [
+    "，依赖安装说明见",
+    ". Dependency installation instructions are in "
+  ],
+  [
+    "、",
+    ", "
+  ],
+  [
+    "。",
+    "."
+  ],
+  [
+    "图表已内嵌在本页。查看详细证据表或重新运行分析时，请保留完整文件包。原始 CSV、数据重建记录及运行来源均随包提供。",
+    "Figures are embedded in this page. Keep the full package to open detailed evidence tables or rerun the analysis. It includes the original CSV files, reconstruction audit and run provenance."
+  ],
+  [
+    "报告导航",
+    "Report navigation"
+  ],
+  [
+    "预测变量数",
+    "Predictors"
+  ],
+  [
+    "42 个预测变量包括 20 个本省行业投资份额、20 个外省行业投资份额，以及上一年的 GDP 份额和份额变化。主模型保留两个 GDP 滞后变量和全部行业份额。",
+    "The 42 predictors comprise 20 own-sector investment shares, 20 external-sector shares, the previous year’s GDP share and the previous year’s share change. Both GDP lags and all sector shares remain in the main model."
+  ],
+  [
+    "主模型保留全部 42 个输入。省略公共管理或制造业份额后，各得到一个 40 变量对照。由于每组份额之和为 1，不同编码会影响 LASSO 的惩罚和变量选择。单个系数因此不能解释为独立的因果投资效果。",
+    "The main model retains all 42 inputs. Omitting public administration or manufacturing shares gives two 40-predictor comparisons. Because each share block sums to one, the coding affects LASSO penalties and variable selection. An individual coefficient therefore does not identify an independent causal investment effect."
+  ],
+  [
+    "行业调配优势比对应一个行业份额增加、另一个减少。主模型包含公共管理份额，所以从该行业调出投资时，需要使用两个行业系数之差。",
+    "Reallocation odds ratios increase one sector share and decrease another. Since the main model includes public administration, reallocating investment from it requires the difference between the two sector coefficients."
+  ],
+  [
+    "公共管理参照（40 变量对照）",
+    "Public administration reference (40-predictor comparison)"
+  ],
+  {
+    "source": "Main model retains 20 own shares, 20 external shares and both GDP lag predictors",
+    "zh": "主模型保留 20 个本省份额、20 个外省份额及两个 GDP 滞后变量",
+    "en": "Main model retains 20 own shares, 20 external shares and both GDP lag predictors"
+  },
+  {
+    "source": "Reallocation odds ratios agree with changing both included investment shares",
+    "zh": "行业调配优势比与同时改变两个已纳入份额的预测一致",
+    "en": "Reallocation odds ratios agree with changing both included investment shares"
+  },
+  [
+    "方向模型采用带 L1 惩罚的多项 logistic 回归，按 ±0.05 个百分点划分下降、稳定和上升。幅度模型用线性 LASSO 预测所有样本的绝对变化。",
+    "The direction model uses multinomial logistic regression with an L1 penalty. Thresholds of −0.05 and +0.05 percentage points define Decrease, Stable and Increase. A linear LASSO predicts the absolute change for all observations."
+  ],
+  [
+    "测试期只有四年，部分投资记录需要估算，且主模型使用当年投资。这些因素限制了结果的推广，也使我们无法把模型关系解释为提前预测或因果政策效果。",
+    "The test period covers only four years, some investment entries require estimation, and the main model uses contemporaneous investment. These factors limit generalization and prevent an interpretation as advance forecasting or causal policy effects."
+  ],
+  [
+    "带符号变化 LASSO 有 {signed_nonzero} 个非零斜率。收益若不随配置变化，求解得到零偏离 gap 只反映这个常数模型，不能说明存在投资优势。",
+    "The signed-change LASSO has {signed_nonzero} nonzero slopes. If its payoff is constant across allocations, a zero deviation gap reflects that constant model and provides no evidence of an investment advantage."
+  ]
 ]

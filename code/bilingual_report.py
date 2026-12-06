@@ -58,7 +58,7 @@ def chinese_figures(root):
             ax.set_xlim(0, float(values.max()) * 1.17)
             for i, value in enumerate(values):
                 ax.text(value + float(values.max()) * .02, i, f'{value:.4f}', va='center', fontsize=9)
-        fig.suptitle('实际 2021–2024 年测试集：40 条省—年记录', fontsize=13)
+        fig.suptitle('主模型：42 个预测变量\n实际 2021–2024 年测试集：40 条省—年记录', fontsize=12)
         paths['model_comparison.png'] = out / 'model_comparison_zh.png'
         fig.savefig(paths['model_comparison.png'], dpi=170)
         plt.close(fig)
@@ -122,8 +122,8 @@ class _Coverage(HTMLParser):
             self.missing.add(text)
 
 
-def enhance_report(report, root, findings, passed, violations):
-    context = {**findings, 'passed': passed, 'alberta_violations': violations['Alberta'],
+def enhance_report(report, root, findings, passed, violations, report_context=None):
+    context = {**findings, **(report_context or {}), 'passed': passed, 'alberta_violations': violations['Alberta'],
                'ontario_violations': violations['Ontario']}
     pairs = json.loads(Path(__file__).with_name('report_translations.json').read_text(encoding='utf-8'))
     translations = {}
