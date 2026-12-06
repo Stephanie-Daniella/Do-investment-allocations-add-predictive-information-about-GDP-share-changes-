@@ -1,4 +1,9 @@
-# Do-investment-allocations-add-predictive-information-about-GDP-share-changes-
+# Do-investment-allocations-add-predictive-information-about-GDP-share-changes?
+
+Stephanie Daniella Hernandez Prado
+Ha Nguyen
+Elena Yin
+Yuning Bao
 
 ## Start Here
 
