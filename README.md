@@ -1,7 +1,5 @@
 # Do-investment-allocations-add-predictive-information-about-GDP-share-changes-
 
-# STAT562 – Integrated Version
-
 ## Start Here
 
 Open `START_HERE.html` directly to explore the research design, models, uncertainty, and game-theoretic results on a single page.
