@@ -24,6 +24,14 @@ Open `START_HERE.html` in a browser and select 中文 or English at the top. Tex
 
 Setting `RECOMPUTE` to `True` allows the models to be fully refitted using the two original CSV files.
 
+## Interactive Project Report
+
+[**Launch Interactive Report**](https://stephanie-daniella.github.io/Do-investment-allocations-add-predictive-information-about-GDP-share-changes-/START_HERE.html)
+
+Explore the research design, statistical models,
+uncertainty analysis, and game-theoretic results
+directly in your browser. No installation required.
+
 ## File Structure
 
 | File or Directory | Description |
