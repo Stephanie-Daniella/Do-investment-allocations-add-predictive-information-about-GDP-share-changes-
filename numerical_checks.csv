@@ -1,0 +1,9 @@
+Check,Passed,Maximum_Error
+Input SHA256 Capital_Expenditures_2006_2026.csv,True,0.0
+Input SHA256 Final_Dataset.csv,True,0.0
+Game feature vectors agree with actual panel,True,8.326672684688674e-17
+Analytical payoff agrees with sklearn predictions,True,6.765421556309548e-17
+Removing actual future records leaves earlier inputs unchanged,True,0.0
+Analytical gradient matches numerical differentiation at actual inputs,True,1.2014830103046492e-11
+Candidate strategies sum to one and respect bounds,True,9.43689570931383e-15
+Observed amounts in reconstruction audit exactly preserve raw CSV values,True,0.0
