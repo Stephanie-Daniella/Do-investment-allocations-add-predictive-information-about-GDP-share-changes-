@@ -41,7 +41,7 @@ directly in your browser. No installation required.
 | `run_project.py` | Single command-line entry point. |
 | `data/` | Exact copies of the two original CSV files. |
 | `code/` | Modeling, game theory, numerical validation, and presentation code. |
-| `appendix/` | Consolidated detailed evidence tables, grouped by models, game theory, data, and validation checks. |
+| `analysis/` | Consolidated detailed evidence tables, grouped by models, game theory, data, and validation checks. |
 
 ## Integration Summary
 
